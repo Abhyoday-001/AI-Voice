@@ -1,0 +1,13 @@
+.venv/
+.env
+.env.*
+!.env.example
+.keys-*
+__pycache__/
+.pytest_cache/
+*.egg-info/
+runtime/
+*.sqlite*
+*.log
+.DS_Store
+private-notes/
