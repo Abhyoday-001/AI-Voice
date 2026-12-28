@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "model_mode": "gemini",
+  "successful_trace_verified": true,
+  "failed_trace_verified": true,
+  "private_links_stored_locally": true
+}

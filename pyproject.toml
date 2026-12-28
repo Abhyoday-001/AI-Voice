@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shramii-voice-agent"
+version = "1.0.0"
+description = "Mock bilingual repair visit confirmation with LangGraph"
+requires-python = ">=3.11"
+dependencies = ["langgraph>=1,<2", "langchain>=1,<2", "langchain-openai>=1,<2", "langchain-google-genai>=4,<5", "langsmith>=0.4,<1", "langgraph-checkpoint-sqlite>=3,<4", "psycopg[binary]>=3.2,<4", "pymongo>=4.10,<5", "python-dotenv>=1,<2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pillow>=11"]
+
+[project.scripts]
+shramii = "shramii.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

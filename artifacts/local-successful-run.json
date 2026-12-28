@@ -1,0 +1,46 @@
+{
+  "call": {
+    "visit_id": "v09",
+    "key": "1",
+    "reply": "Fridge is not cooling; near Metro Gate; 14:00-16:00",
+    "request_id": "batch-v09",
+    "inject_failure": false
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+    },
+    {
+      "role": "customer",
+      "key": "1",
+      "text": "Fridge is not cooling; near Metro Gate; 14:00-16:00",
+      "outcome": "details_requested"
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+    },
+    {
+      "role": "agent",
+      "text": "Clear details and a precise available slot permit confirmation"
+    }
+  ],
+  "details": {
+    "language": "en",
+    "intent": "confirm",
+    "appliance_problem": "Fridge is not cooling",
+    "address_landmark": "Metro Gate",
+    "preferred_slot": "14:00-16:00",
+    "urgent": false,
+    "ambiguous": false,
+    "question": null
+  },
+  "decision": {
+    "status": "confirmed",
+    "reason": "Clear details and a precise available slot permit confirmation",
+    "backfilled_visit": null,
+    "human_handoff": false
+  },
+  "route": "details"
+}

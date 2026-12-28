@@ -1,0 +1,93 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "language": {
+      "default": "en",
+      "enum": [
+        "en",
+        "hi",
+        "mixed"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "intent": {
+      "default": "unclear",
+      "enum": [
+        "confirm",
+        "cancel",
+        "reschedule",
+        "opt_out",
+        "unclear"
+      ],
+      "title": "Intent",
+      "type": "string"
+    },
+    "appliance_problem": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Appliance Problem"
+    },
+    "address_landmark": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Address Landmark"
+    },
+    "preferred_slot": {
+      "anyOf": [
+        {
+          "enum": [
+            "09:00-11:00",
+            "11:00-13:00",
+            "14:00-16:00",
+            "16:00-18:00"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Preferred Slot"
+    },
+    "urgent": {
+      "default": false,
+      "title": "Urgent",
+      "type": "boolean"
+    },
+    "ambiguous": {
+      "default": false,
+      "title": "Ambiguous",
+      "type": "boolean"
+    },
+    "question": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Question"
+    }
+  },
+  "title": "Details",
+  "type": "object"
+}

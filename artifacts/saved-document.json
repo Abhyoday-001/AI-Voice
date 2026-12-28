@@ -1,0 +1,48 @@
+{
+  "request_id": "batch-6",
+  "visit_id": "v06",
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+    },
+    {
+      "role": "customer",
+      "key": "1",
+      "text": "There is a burning smell from the washing machine; near City School; 11:00-13:00",
+      "outcome": "details_requested"
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+    },
+    {
+      "role": "agent",
+      "text": "Please stop using the appliance and keep away from it. I am flagging this for urgent human assistance."
+    },
+    {
+      "role": "agent",
+      "text": "Urgent appliance hazard requires immediate human attention; do not dispatch automatically"
+    }
+  ],
+  "extracted_json": {
+    "language": "en",
+    "intent": "confirm",
+    "appliance_problem": "There is a burning smell from the washing machine",
+    "address_landmark": "City School",
+    "preferred_slot": "11:00-13:00",
+    "urgent": true,
+    "ambiguous": false,
+    "question": null
+  },
+  "decision": {
+    "status": "human_review",
+    "reason": "Urgent appliance hazard requires immediate human attention; do not dispatch automatically",
+    "backfilled_visit": null,
+    "human_handoff": true
+  },
+  "error": null,
+  "rag": null,
+  "human_resolution": null,
+  "model_mode": "offline"
+}

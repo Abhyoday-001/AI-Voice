@@ -1,0 +1,7 @@
+{
+  "action": "confirm",
+  "operator": "mock-demo-operator",
+  "note": "Customer confirmed appliance issue, landmark and exact morning slot",
+  "slot": "09:00-11:00",
+  "details_verified": true
+}

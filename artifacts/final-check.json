@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-12-28T16:03:07.862986+00:00",
+  "services_requested": true,
+  "live_requested": true,
+  "model": "gemini-3.5-flash-lite",
+  "checks": [
+    {
+      "name": "dependency-integrity",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "automated-tests",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "eight-cases-and-batch",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "real-database-demo",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "bilingual-model-and-tracing",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "successful-and-failed-remote-traces",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "hosted-model-with-real-databases",
+      "passed": true,
+      "exit_code": 0
+    }
+  ],
+  "tests": {
+    "tests": 52,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "passed": true,
+  "demo_status": "verified"
+}

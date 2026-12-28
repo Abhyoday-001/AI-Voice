@@ -1,0 +1,47 @@
+{
+  "call": {
+    "visit_id": "v05",
+    "key": "1",
+    "reply": "Fridge broken; near Metro Gate; 11:00-13:00",
+    "request_id": "injected-failure",
+    "inject_failure": true
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+    },
+    {
+      "role": "customer",
+      "key": "1",
+      "text": "Fridge broken; near Metro Gate; 11:00-13:00",
+      "outcome": "details_requested"
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+    },
+    {
+      "role": "agent",
+      "text": "Detail extraction failed; preserve the original hold for human review"
+    }
+  ],
+  "details": {
+    "language": "en",
+    "intent": "confirm",
+    "appliance_problem": "Fridge broken",
+    "address_landmark": "Metro Gate",
+    "preferred_slot": "11:00-13:00",
+    "urgent": false,
+    "ambiguous": false,
+    "question": null
+  },
+  "decision": {
+    "status": "human_review",
+    "reason": "Detail extraction failed; preserve the original hold for human review",
+    "backfilled_visit": null,
+    "human_handoff": true
+  },
+  "error": "TimeoutError",
+  "route": "details"
+}

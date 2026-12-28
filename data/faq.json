@@ -1,0 +1,6 @@
+[
+  {"id":"inspection", "keywords":["inspection", "visit fee", "diagnostic", "जांच", "जाँच", "विजिट"], "answer":"The mock inspection fee is INR 299. Repair labour and parts require a technician's diagnosis and a separate approved quote."},
+  {"id":"hours", "keywords":["working hours", "open", "service hours", "काम का समय"], "answer":"Our mock visit windows are 09:00-11:00, 11:00-13:00, 14:00-16:00 and 16:00-18:00 IST."},
+  {"id":"cancellation", "keywords":["cancellation fee", "cancel fee", "रद्द शुल्क"], "answer":"There is no cancellation fee before dispatch in this mock service."},
+  {"id":"coverage", "keywords":["appliances", "service which", "कौन से उपकरण"], "answer":"This mock service covers washing machines, refrigerators and air conditioners."}
+]

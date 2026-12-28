@@ -1,0 +1,899 @@
+{
+  "checked_at": "2026-12-28T16:02:19.160294+00:00",
+  "model_mode": "offline",
+  "postgres_version": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "mongo_version": "7.0.50",
+  "postgres_schema": "demo_20261228_160218_074bef",
+  "mongo_database": "demo_20261228_160218_074bef",
+  "date": "2026-12-29",
+  "sql_query": "-- Run in psql. Only dispatch-ready visits are sent to technicians.\nSELECT t.name AS technician, s.service_date, s.slot, v.id AS visit,\n       c.name AS customer, v.status, v.reason\nFROM schedule s\nJOIN technicians t ON t.id = s.technician_id\nJOIN visits v ON v.id = s.visit_id\nJOIN customers c ON c.id = v.customer_id\nWHERE s.service_date = ((CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Kolkata')::date + 1)::text\n  AND s.dispatch_ready = 1\nORDER BY t.id, s.slot;\n",
+  "dispatch_query_result": [
+    {
+      "technician": "Technician 2",
+      "service_date": "2026-12-29",
+      "slot": "11:00-13:00",
+      "visit": "v05",
+      "customer": "Mock Customer 05",
+      "status": "confirmed",
+      "reason": "Clear details and a precise available slot permit confirmation"
+    },
+    {
+      "technician": "Technician 2",
+      "service_date": "2026-12-29",
+      "slot": "14:00-16:00",
+      "visit": "wait-w2",
+      "customer": "Mock Customer 12",
+      "status": "confirmed",
+      "reason": "Preconfirmed waiting customer fills a released compatible slot"
+    },
+    {
+      "technician": "Technician 3",
+      "service_date": "2026-12-29",
+      "slot": "09:00-11:00",
+      "visit": "wait-w1",
+      "customer": "Mock Customer 11",
+      "status": "confirmed",
+      "reason": "Preconfirmed waiting customer fills a released compatible slot"
+    },
+    {
+      "technician": "Technician 3",
+      "service_date": "2026-12-29",
+      "slot": "14:00-16:00",
+      "visit": "v09",
+      "customer": "Mock Customer 09",
+      "status": "confirmed",
+      "reason": "Clear details and a precise available slot permit confirmation"
+    }
+  ],
+  "mongo_query": {
+    "decision.human_handoff": true
+  },
+  "mongo_handoff_documents": [
+    {
+      "request_id": "demo_20261228_160218_074bef-case-4",
+      "visit_id": "v04",
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "role": "customer",
+          "key": "3",
+          "text": "Come sometime after lunch, maybe",
+          "outcome": "details_requested"
+        },
+        {
+          "role": "agent",
+          "text": "Let's find a new visit time. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+        },
+        {
+          "role": "agent",
+          "text": "Details or preferred time are unclear; ask a human to clarify before dispatch"
+        }
+      ],
+      "extracted_json": {
+        "language": "en",
+        "intent": "reschedule",
+        "appliance_problem": null,
+        "address_landmark": null,
+        "preferred_slot": null,
+        "urgent": false,
+        "ambiguous": true,
+        "question": null
+      },
+      "decision": {
+        "status": "human_review",
+        "reason": "Details or preferred time are unclear; ask a human to clarify before dispatch",
+        "backfilled_visit": null,
+        "human_handoff": true
+      },
+      "error": null,
+      "rag": null,
+      "human_resolution": null,
+      "model_mode": "offline"
+    },
+    {
+      "request_id": "demo_20261228_160218_074bef-case-5",
+      "visit_id": "v10",
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "role": "customer",
+          "key": "3",
+          "text": "Washing machine is leaking; landmark: Central Park; 09:00-11:00",
+          "outcome": "details_requested"
+        },
+        {
+          "role": "agent",
+          "text": "Let's find a new visit time. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+        },
+        {
+          "role": "agent",
+          "text": "Requested slot is full; retain original hold and ask a human for alternatives"
+        }
+      ],
+      "extracted_json": {
+        "language": "en",
+        "intent": "reschedule",
+        "appliance_problem": "Washing machine is leaking",
+        "address_landmark": "Central Park",
+        "preferred_slot": "09:00-11:00",
+        "urgent": false,
+        "ambiguous": false,
+        "question": null
+      },
+      "decision": {
+        "status": "human_review",
+        "reason": "Requested slot is full; retain original hold and ask a human for alternatives",
+        "backfilled_visit": null,
+        "human_handoff": true
+      },
+      "error": null,
+      "rag": null,
+      "human_resolution": null,
+      "model_mode": "offline"
+    },
+    {
+      "request_id": "demo_20261228_160218_074bef-case-6",
+      "visit_id": "v06",
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "role": "customer",
+          "key": "1",
+          "text": "There is a burning smell from the washing machine; near City School; 11:00-13:00",
+          "outcome": "details_requested"
+        },
+        {
+          "role": "agent",
+          "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+        },
+        {
+          "role": "agent",
+          "text": "Please stop using the appliance and keep away from it. I am flagging this for urgent human assistance."
+        },
+        {
+          "role": "agent",
+          "text": "Urgent appliance hazard requires immediate human attention; do not dispatch automatically"
+        }
+      ],
+      "extracted_json": {
+        "language": "en",
+        "intent": "confirm",
+        "appliance_problem": "There is a burning smell from the washing machine",
+        "address_landmark": "City School",
+        "preferred_slot": "11:00-13:00",
+        "urgent": true,
+        "ambiguous": false,
+        "question": null
+      },
+      "decision": {
+        "status": "human_review",
+        "reason": "Urgent appliance hazard requires immediate human attention; do not dispatch automatically",
+        "backfilled_visit": null,
+        "human_handoff": true
+      },
+      "error": null,
+      "rag": null,
+      "human_resolution": null,
+      "model_mode": "offline"
+    },
+    {
+      "request_id": "demo_20261228_160218_074bef-case-7",
+      "visit_id": "v07",
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "role": "customer",
+          "key": "1",
+          "text": "How much will the repair cost?",
+          "outcome": "details_requested"
+        },
+        {
+          "role": "agent",
+          "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+        },
+        {
+          "role": "agent",
+          "text": "I do not have that information in our FAQ. I will pass your question to a human.",
+          "sources": []
+        },
+        {
+          "role": "agent",
+          "text": "FAQ cannot answer this question; a human must provide the information"
+        }
+      ],
+      "extracted_json": {
+        "language": "en",
+        "intent": "confirm",
+        "appliance_problem": null,
+        "address_landmark": null,
+        "preferred_slot": null,
+        "urgent": false,
+        "ambiguous": false,
+        "question": "How much will the repair cost?"
+      },
+      "decision": {
+        "status": "human_review",
+        "reason": "FAQ cannot answer this question; a human must provide the information",
+        "backfilled_visit": null,
+        "human_handoff": true
+      },
+      "error": null,
+      "rag": {
+        "answer": "I do not have that information in our FAQ. I will pass your question to a human.",
+        "sources": [],
+        "handoff": true
+      },
+      "human_resolution": null,
+      "model_mode": "offline"
+    }
+  ],
+  "pending_outbox": [],
+  "duplicate_slots": [],
+  "counts": {
+    "customers": 14,
+    "technicians": 3,
+    "visits": 12,
+    "waiting_list": 4,
+    "schedule": 10,
+    "call_responses": 10,
+    "outbox": 10,
+    "decision_results": 10
+  },
+  "runs": [
+    {
+      "case": 1,
+      "expected": "retry_pending",
+      "actual": "retry_pending",
+      "passed": true,
+      "result": {
+        "call": {
+          "visit_id": "v01",
+          "key": "7",
+          "reply": "",
+          "request_id": "demo_20261228_160218_074bef-case-1",
+          "inject_failure": false
+        },
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "role": "customer",
+            "key": "7",
+            "text": "",
+            "outcome": "wrong_key"
+          },
+          {
+            "role": "agent",
+            "text": "That key is invalid. Please press 1, 2 or 3."
+          },
+          {
+            "role": "agent",
+            "text": "No valid confirmation; hold the slot and request one manual retry"
+          }
+        ],
+        "details": {
+          "language": "en",
+          "intent": "unclear",
+          "appliance_problem": null,
+          "address_landmark": null,
+          "preferred_slot": null,
+          "urgent": false,
+          "ambiguous": false,
+          "question": null
+        },
+        "decision": {
+          "status": "retry_pending",
+          "reason": "No valid confirmation; hold the slot and request one manual retry",
+          "backfilled_visit": null,
+          "human_handoff": false
+        },
+        "route": "decision"
+      }
+    },
+    {
+      "case": 2,
+      "expected": "retry_pending",
+      "actual": "retry_pending",
+      "passed": true,
+      "result": {
+        "call": {
+          "visit_id": "v02",
+          "key": null,
+          "reply": "",
+          "request_id": "demo_20261228_160218_074bef-case-2",
+          "inject_failure": false
+        },
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "role": "customer",
+            "key": null,
+            "text": "",
+            "outcome": "no_answer"
+          },
+          {
+            "role": "agent",
+            "text": "No answer. Keep the visit on hold for a bounded retry."
+          },
+          {
+            "role": "agent",
+            "text": "No valid confirmation; hold the slot and request one manual retry"
+          }
+        ],
+        "details": {
+          "language": "en",
+          "intent": "unclear",
+          "appliance_problem": null,
+          "address_landmark": null,
+          "preferred_slot": null,
+          "urgent": false,
+          "ambiguous": false,
+          "question": null
+        },
+        "decision": {
+          "status": "retry_pending",
+          "reason": "No valid confirmation; hold the slot and request one manual retry",
+          "backfilled_visit": null,
+          "human_handoff": false
+        },
+        "route": "decision"
+      }
+    },
+    {
+      "case": 3,
+      "expected": "cancelled",
+      "actual": "cancelled",
+      "passed": true,
+      "result": {
+        "call": {
+          "visit_id": "v03",
+          "key": "1",
+          "reply": "Actually, I will not be home",
+          "request_id": "demo_20261228_160218_074bef-case-3",
+          "inject_failure": false
+        },
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "role": "customer",
+            "key": "1",
+            "text": "Actually, I will not be home",
+            "outcome": "cancel"
+          },
+          {
+            "role": "agent",
+            "text": "Your visit will be cancelled."
+          },
+          {
+            "role": "agent",
+            "text": "Latest customer reply cancels the visit and releases the slot"
+          }
+        ],
+        "details": {
+          "language": "en",
+          "intent": "cancel",
+          "appliance_problem": null,
+          "address_landmark": null,
+          "preferred_slot": null,
+          "urgent": false,
+          "ambiguous": false,
+          "question": null
+        },
+        "decision": {
+          "status": "cancelled",
+          "reason": "Latest customer reply cancels the visit and releases the slot",
+          "backfilled_visit": "wait-w1",
+          "human_handoff": false
+        },
+        "route": "decision"
+      }
+    },
+    {
+      "case": 4,
+      "expected": "human_review",
+      "actual": "human_review",
+      "passed": true,
+      "result": {
+        "call": {
+          "visit_id": "v04",
+          "key": "3",
+          "reply": "Come sometime after lunch, maybe",
+          "request_id": "demo_20261228_160218_074bef-case-4",
+          "inject_failure": false
+        },
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "role": "customer",
+            "key": "3",
+            "text": "Come sometime after lunch, maybe",
+            "outcome": "details_requested"
+          },
+          {
+            "role": "agent",
+            "text": "Let's find a new visit time. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+          },
+          {
+            "role": "agent",
+            "text": "Details or preferred time are unclear; ask a human to clarify before dispatch"
+          }
+        ],
+        "details": {
+          "language": "en",
+          "intent": "reschedule",
+          "appliance_problem": null,
+          "address_landmark": null,
+          "preferred_slot": null,
+          "urgent": false,
+          "ambiguous": true,
+          "question": null
+        },
+        "decision": {
+          "status": "human_review",
+          "reason": "Details or preferred time are unclear; ask a human to clarify before dispatch",
+          "backfilled_visit": null,
+          "human_handoff": true
+        },
+        "route": "details"
+      }
+    },
+    {
+      "case": 5,
+      "expected": "human_review",
+      "actual": "human_review",
+      "passed": true,
+      "result": {
+        "call": {
+          "visit_id": "v10",
+          "key": "3",
+          "reply": "Washing machine is leaking; landmark: Central Park; 09:00-11:00",
+          "request_id": "demo_20261228_160218_074bef-case-5",
+          "inject_failure": false
+        },
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "role": "customer",
+            "key": "3",
+            "text": "Washing machine is leaking; landmark: Central Park; 09:00-11:00",
+            "outcome": "details_requested"
+          },
+          {
+            "role": "agent",
+            "text": "Let's find a new visit time. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+          },
+          {
+            "role": "agent",
+            "text": "Requested slot is full; retain original hold and ask a human for alternatives"
+          }
+        ],
+        "details": {
+          "language": "en",
+          "intent": "reschedule",
+          "appliance_problem": "Washing machine is leaking",
+          "address_landmark": "Central Park",
+          "preferred_slot": "09:00-11:00",
+          "urgent": false,
+          "ambiguous": false,
+          "question": null
+        },
+        "decision": {
+          "status": "human_review",
+          "reason": "Requested slot is full; retain original hold and ask a human for alternatives",
+          "backfilled_visit": null,
+          "human_handoff": true
+        },
+        "route": "details"
+      }
+    },
+    {
+      "case": 6,
+      "expected": "human_review",
+      "actual": "human_review",
+      "passed": true,
+      "result": {
+        "call": {
+          "visit_id": "v06",
+          "key": "1",
+          "reply": "There is a burning smell from the washing machine; near City School; 11:00-13:00",
+          "request_id": "demo_20261228_160218_074bef-case-6",
+          "inject_failure": false
+        },
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "role": "customer",
+            "key": "1",
+            "text": "There is a burning smell from the washing machine; near City School; 11:00-13:00",
+            "outcome": "details_requested"
+          },
+          {
+            "role": "agent",
+            "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+          },
+          {
+            "role": "agent",
+            "text": "Please stop using the appliance and keep away from it. I am flagging this for urgent human assistance."
+          },
+          {
+            "role": "agent",
+            "text": "Urgent appliance hazard requires immediate human attention; do not dispatch automatically"
+          }
+        ],
+        "details": {
+          "language": "en",
+          "intent": "confirm",
+          "appliance_problem": "There is a burning smell from the washing machine",
+          "address_landmark": "City School",
+          "preferred_slot": "11:00-13:00",
+          "urgent": true,
+          "ambiguous": false,
+          "question": null
+        },
+        "decision": {
+          "status": "human_review",
+          "reason": "Urgent appliance hazard requires immediate human attention; do not dispatch automatically",
+          "backfilled_visit": null,
+          "human_handoff": true
+        },
+        "route": "details"
+      }
+    },
+    {
+      "case": 7,
+      "expected": "human_review",
+      "actual": "human_review",
+      "passed": true,
+      "result": {
+        "call": {
+          "visit_id": "v07",
+          "key": "1",
+          "reply": "How much will the repair cost?",
+          "request_id": "demo_20261228_160218_074bef-case-7",
+          "inject_failure": false
+        },
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "role": "customer",
+            "key": "1",
+            "text": "How much will the repair cost?",
+            "outcome": "details_requested"
+          },
+          {
+            "role": "agent",
+            "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+          },
+          {
+            "role": "agent",
+            "text": "I do not have that information in our FAQ. I will pass your question to a human.",
+            "sources": []
+          },
+          {
+            "role": "agent",
+            "text": "FAQ cannot answer this question; a human must provide the information"
+          }
+        ],
+        "details": {
+          "language": "en",
+          "intent": "confirm",
+          "appliance_problem": null,
+          "address_landmark": null,
+          "preferred_slot": null,
+          "urgent": false,
+          "ambiguous": false,
+          "question": "How much will the repair cost?"
+        },
+        "decision": {
+          "status": "human_review",
+          "reason": "FAQ cannot answer this question; a human must provide the information",
+          "backfilled_visit": null,
+          "human_handoff": true
+        },
+        "rag": {
+          "answer": "I do not have that information in our FAQ. I will pass your question to a human.",
+          "sources": [],
+          "handoff": true
+        },
+        "route": "details"
+      }
+    },
+    {
+      "case": 8,
+      "expected": "opted_out",
+      "actual": "opted_out",
+      "passed": true,
+      "result": {
+        "call": {
+          "visit_id": "v08",
+          "key": "1",
+          "reply": "Do not call me again",
+          "request_id": "demo_20261228_160218_074bef-case-8",
+          "inject_failure": false
+        },
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "role": "customer",
+            "key": "1",
+            "text": "Do not call me again",
+            "outcome": "opt_out"
+          },
+          {
+            "role": "agent",
+            "text": "Understood. We will not call you again."
+          },
+          {
+            "role": "agent",
+            "text": "Customer requested no further calls; suppress contact and release the visit"
+          }
+        ],
+        "details": {
+          "language": "en",
+          "intent": "opt_out",
+          "appliance_problem": null,
+          "address_landmark": null,
+          "preferred_slot": null,
+          "urgent": false,
+          "ambiguous": false,
+          "question": null
+        },
+        "decision": {
+          "status": "opted_out",
+          "reason": "Customer requested no further calls; suppress contact and release the visit",
+          "backfilled_visit": "wait-w2",
+          "human_handoff": false
+        },
+        "route": "decision"
+      }
+    },
+    {
+      "visit_id": "v05",
+      "passed": true,
+      "result": {
+        "call": {
+          "visit_id": "v05",
+          "key": "1",
+          "reply": "Fridge not cooling; near Metro; 11:00-13:00",
+          "request_id": "demo_20261228_160218_074bef-v05",
+          "inject_failure": false
+        },
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "role": "customer",
+            "key": "1",
+            "text": "Fridge not cooling; near Metro; 11:00-13:00",
+            "outcome": "details_requested"
+          },
+          {
+            "role": "agent",
+            "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+          },
+          {
+            "role": "agent",
+            "text": "Clear details and a precise available slot permit confirmation"
+          }
+        ],
+        "details": {
+          "language": "en",
+          "intent": "confirm",
+          "appliance_problem": "Fridge not cooling",
+          "address_landmark": "Metro",
+          "preferred_slot": "11:00-13:00",
+          "urgent": false,
+          "ambiguous": false,
+          "question": null
+        },
+        "decision": {
+          "status": "confirmed",
+          "reason": "Clear details and a precise available slot permit confirmation",
+          "backfilled_visit": null,
+          "human_handoff": false
+        },
+        "route": "details"
+      }
+    },
+    {
+      "visit_id": "v09",
+      "passed": true,
+      "result": {
+        "call": {
+          "visit_id": "v09",
+          "key": "1",
+          "reply": "Fridge not cooling; near Metro; 14:00-16:00",
+          "request_id": "demo_20261228_160218_074bef-v09",
+          "inject_failure": false
+        },
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "role": "customer",
+            "key": "1",
+            "text": "Fridge not cooling; near Metro; 14:00-16:00",
+            "outcome": "details_requested"
+          },
+          {
+            "role": "agent",
+            "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+          },
+          {
+            "role": "agent",
+            "text": "Clear details and a precise available slot permit confirmation"
+          }
+        ],
+        "details": {
+          "language": "en",
+          "intent": "confirm",
+          "appliance_problem": "Fridge not cooling",
+          "address_landmark": "Metro",
+          "preferred_slot": "14:00-16:00",
+          "urgent": false,
+          "ambiguous": false,
+          "question": null
+        },
+        "decision": {
+          "status": "confirmed",
+          "reason": "Clear details and a precise available slot permit confirmation",
+          "backfilled_visit": null,
+          "human_handoff": false
+        },
+        "route": "details"
+      }
+    }
+  ],
+  "schedule": [
+    {
+      "visit_id": "v01",
+      "technician_id": "t1",
+      "service_date": "2026-12-29",
+      "slot": "09:00-11:00",
+      "dispatch_ready": 0,
+      "technician": "Technician 1",
+      "customer": "Mock Customer 01",
+      "status": "retry_pending",
+      "reason": "No valid confirmation; hold the slot and request one manual retry"
+    },
+    {
+      "visit_id": "v04",
+      "technician_id": "t1",
+      "service_date": "2026-12-29",
+      "slot": "11:00-13:00",
+      "dispatch_ready": 0,
+      "technician": "Technician 1",
+      "customer": "Mock Customer 04",
+      "status": "human_review",
+      "reason": "Details or preferred time are unclear; ask a human to clarify before dispatch"
+    },
+    {
+      "visit_id": "v07",
+      "technician_id": "t1",
+      "service_date": "2026-12-29",
+      "slot": "14:00-16:00",
+      "dispatch_ready": 0,
+      "technician": "Technician 1",
+      "customer": "Mock Customer 07",
+      "status": "human_review",
+      "reason": "FAQ cannot answer this question; a human must provide the information"
+    },
+    {
+      "visit_id": "v10",
+      "technician_id": "t1",
+      "service_date": "2026-12-29",
+      "slot": "16:00-18:00",
+      "dispatch_ready": 0,
+      "technician": "Technician 1",
+      "customer": "Mock Customer 10",
+      "status": "human_review",
+      "reason": "Requested slot is full; retain original hold and ask a human for alternatives"
+    },
+    {
+      "visit_id": "v02",
+      "technician_id": "t2",
+      "service_date": "2026-12-29",
+      "slot": "09:00-11:00",
+      "dispatch_ready": 0,
+      "technician": "Technician 2",
+      "customer": "Mock Customer 02",
+      "status": "retry_pending",
+      "reason": "No valid confirmation; hold the slot and request one manual retry"
+    },
+    {
+      "visit_id": "v05",
+      "technician_id": "t2",
+      "service_date": "2026-12-29",
+      "slot": "11:00-13:00",
+      "dispatch_ready": 1,
+      "technician": "Technician 2",
+      "customer": "Mock Customer 05",
+      "status": "confirmed",
+      "reason": "Clear details and a precise available slot permit confirmation"
+    },
+    {
+      "visit_id": "wait-w2",
+      "technician_id": "t2",
+      "service_date": "2026-12-29",
+      "slot": "14:00-16:00",
+      "dispatch_ready": 1,
+      "technician": "Technician 2",
+      "customer": "Mock Customer 12",
+      "status": "confirmed",
+      "reason": "Preconfirmed waiting customer fills a released compatible slot"
+    },
+    {
+      "visit_id": "wait-w1",
+      "technician_id": "t3",
+      "service_date": "2026-12-29",
+      "slot": "09:00-11:00",
+      "dispatch_ready": 1,
+      "technician": "Technician 3",
+      "customer": "Mock Customer 11",
+      "status": "confirmed",
+      "reason": "Preconfirmed waiting customer fills a released compatible slot"
+    },
+    {
+      "visit_id": "v06",
+      "technician_id": "t3",
+      "service_date": "2026-12-29",
+      "slot": "11:00-13:00",
+      "dispatch_ready": 0,
+      "technician": "Technician 3",
+      "customer": "Mock Customer 06",
+      "status": "human_review",
+      "reason": "Urgent appliance hazard requires immediate human attention; do not dispatch automatically"
+    },
+    {
+      "visit_id": "v09",
+      "technician_id": "t3",
+      "service_date": "2026-12-29",
+      "slot": "14:00-16:00",
+      "dispatch_ready": 1,
+      "technician": "Technician 3",
+      "customer": "Mock Customer 09",
+      "status": "confirmed",
+      "reason": "Clear details and a precise available slot permit confirmation"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,27 @@
+digraph Shramii {
+  graph [rankdir=TB, bgcolor="#f4f8fa", pad="0.4", nodesep="0.45", ranksep="0.55", fontname="Arial", label="Shramii - text simulation agent flow", labelloc=t, fontsize=22];
+  node [shape=box, style="rounded,filled", fillcolor="#e4f1f3", color="#2b737d", fontname="Arial", fontsize=12, margin="0.2,0.14"];
+  edge [color="#426879", fontname="Arial", fontsize=10];
+  input [label="Mock customer key + Hindi/English reply"];
+  calling [label="Calling agent\nConsent gate | Menu | Save response"];
+  detail [label="Detail agent\nLangChain prompt -> model -> validated JSON"];
+  rag [label="FAQ retrieval\nSource-bound answer or abstain"];
+  decision [label="Decision agent\nSafety | Intent | Capacity | One-line reason"];
+  sql [shape=cylinder,label="PostgreSQL\nAtomic scheduling + unique technician slot"];
+  audit [label="Save audit via retryable outbox"];
+  mongo [shape=cylinder,label="MongoDB\nTranscript | Extracted JSON | Decisions"];
+  human [fillcolor="#fff0d9",color="#aa741d",label="Human handoff\nDurable interrupt + operator resume"];
+  end [label="Final result",fillcolor="#d5eee4"];
+  input -> calling;
+  calling -> detail [label="confirm / reschedule / text"];
+  calling -> decision [label="cancel / invalid / no answer / opt-out"];
+  detail -> rag [label="question"];
+  detail -> decision;
+  rag -> decision;
+  decision -> sql;
+  sql -> audit;
+  audit -> mongo [style=dashed];
+  audit -> human [label="unclear / urgent / unknown / full"];
+  audit -> end [label="clear"];
+  human -> sql [label="verify resolution + recheck capacity"];
+}

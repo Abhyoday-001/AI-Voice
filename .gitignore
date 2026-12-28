@@ -10,4 +10,12 @@ runtime/
 *.sqlite*
 *.log
 .DS_Store
+demo/frames/
+docs/assignment-requirements.txt
+artifacts/langsmith-traces.json
+artifacts/final-successful-and-failed-remote-traces.txt
+
 private-notes/
+artifacts/final-*.txt
+demo/contact-sheet.jpg
+demo/video-sample.png

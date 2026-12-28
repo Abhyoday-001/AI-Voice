@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-12-28T16:02:20.268146+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "model_mode": "gemini",
+  "results": [
+    {
+      "language": "en",
+      "passed": true,
+      "details": {
+        "language": "en",
+        "intent": "confirm",
+        "appliance_problem": "Fridge is not cooling",
+        "address_landmark": "near Metro Gate",
+        "preferred_slot": "09:00-11:00",
+        "urgent": false,
+        "ambiguous": false,
+        "question": null
+      },
+      "decision": {
+        "status": "confirmed",
+        "reason": "Clear details and a precise available slot permit confirmation",
+        "backfilled_visit": null,
+        "human_handoff": false
+      },
+      "error": null
+    },
+    {
+      "language": "hi",
+      "passed": true,
+      "details": {
+        "language": "hi",
+        "intent": "confirm",
+        "appliance_problem": "फ्रिज ठंडा नहीं कर रहा है",
+        "address_landmark": "पास मंदिर",
+        "preferred_slot": "09:00-11:00",
+        "urgent": false,
+        "ambiguous": false,
+        "question": null
+      },
+      "decision": {
+        "status": "confirmed",
+        "reason": "Clear details and a precise available slot permit confirmation",
+        "backfilled_visit": null,
+        "human_handoff": false
+      },
+      "error": null
+    }
+  ],
+  "passed": true,
+  "langsmith_upload_requested": true,
+  "note": "Run trace-demo next to verify successful and failed remote trace readback and obtain URLs."
+}

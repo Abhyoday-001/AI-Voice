@@ -1,0 +1,27 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	calling_agent(calling_agent)
+	detail_agent(detail_agent)
+	decision_agent(decision_agent)
+	save_audit(save_audit)
+	human_handoff(human_handoff)
+	save_resolution(save_resolution)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> calling_agent;
+	calling_agent -. &nbsp;decision&nbsp; .-> decision_agent;
+	calling_agent -. &nbsp;details&nbsp; .-> detail_agent;
+	decision_agent --> save_audit;
+	detail_agent --> decision_agent;
+	human_handoff --> save_resolution;
+	save_audit -. &nbsp;end&nbsp; .-> __end__;
+	save_audit -. &nbsp;human&nbsp; .-> human_handoff;
+	save_resolution -. &nbsp;end&nbsp; .-> __end__;
+	save_resolution -. &nbsp;human&nbsp; .-> human_handoff;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

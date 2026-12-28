@@ -1,0 +1,10 @@
+[
+ {"case":1,"name":"Wrong key","visit_id":"v01","key":"7","reply":"","expected":"retry_pending"},
+ {"case":2,"name":"No answer","visit_id":"v02","key":null,"reply":"","expected":"retry_pending"},
+ {"case":3,"name":"Confirmation withdrawn","visit_id":"v03","key":"1","reply":"Actually, I will not be home","expected":"cancelled"},
+ {"case":4,"name":"Ambiguous time","visit_id":"v04","key":"3","reply":"Come sometime after lunch, maybe","expected":"human_review"},
+ {"case":5,"name":"Slot already full","visit_id":"v10","key":"3","reply":"Washing machine is leaking; landmark: Central Park; 09:00-11:00","expected":"human_review"},
+ {"case":6,"name":"Burning smell","visit_id":"v06","key":"1","reply":"There is a burning smell from the washing machine; near City School; 11:00-13:00","expected":"human_review"},
+ {"case":7,"name":"Unknown repair cost","visit_id":"v07","key":"1","reply":"How much will the repair cost?","expected":"human_review"},
+ {"case":8,"name":"Do not call","visit_id":"v08","key":"1","reply":"Do not call me again","expected":"opted_out"}
+]
