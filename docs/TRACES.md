@@ -1,6 +1,11 @@
 # LangSmith traces
 
-One successful Gemini workflow and one intentionally failed workflow were uploaded to LangSmith and read back to verify their status. The verification summary is in `artifacts/trace-verification.json`.
+One successful Gemini workflow and one intentionally failed workflow were uploaded to LangSmith and read back to verify their status. The verification summary is in `artifacts/trace-verification.json`. Redacted exports from the actual remote runs are included below.
+
+- [Successful trace export](../artifacts/traces/successful.json)
+- [Failed trace export](../artifacts/traces/failed.json)
+
+Each export includes the span hierarchy, inputs, outputs, timestamps and recorded errors. Account identifiers, private URLs, credentials and internal configuration are removed. Regenerate the exports with `python scripts/export_traces.py` after generating the trace pair.
 
 | Trace | Expected behaviour |
 |---|---|

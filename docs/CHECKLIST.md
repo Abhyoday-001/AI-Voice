@@ -14,7 +14,7 @@
 | LangGraph state and conditional routing | Three agent nodes and human handoff | Compiled graph and tests |
 | LangChain calls, prompts and structured output | Gemini structured output and Pydantic validation | Live model checks |
 | RAG from authored FAQ and price list | Source-bound retrieval | Known-answer and unknown-answer tests |
-| One successful and one failed LangSmith trace | Trace generation and remote readback | `trace-verification.json` |
+| One successful and one failed LangSmith trace | Trace generation and remote readback | `trace-verification.json` and redacted successful/failed exports |
 | PostgreSQL data, schema and query | Relational booking tables | Real database tests |
 | MongoDB transcripts, extraction and decisions | Idempotent documents and handoff query | Real database readback |
 | Prevent double booking | Unique technician/date/slot constraint | Concurrent-allocation tests |

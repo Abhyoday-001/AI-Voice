@@ -4,7 +4,7 @@ The complete verification ran on 28 December 2026 with Python 3.14.2, Gemini `ge
 
 | Check | Result | Evidence |
 |---|---|---|
-| Full automated suite | 52 passed, zero failures and skips | `artifacts/pytest-final.xml` |
+| Full automated suite | 53 passed, zero failures and skips | `artifacts/pytest-submission.xml` |
 | Required scenarios | 8/8 passed | `artifacts/test-cases.json` |
 | Shared ten-visit batch | Passed | `artifacts/batch.json` |
 | PostgreSQL and MongoDB | Actual write/query/readback passed | `artifacts/services-readback.json` |
@@ -30,3 +30,5 @@ The machine-readable report is `artifacts/final-check.json`. External checks req
 Offline tests establish the application's deterministic rules. The live samples verify the selected model on the supplied scenarios and bilingual examples. They do not establish accuracy for arbitrary customer language.
 
 The LangSmith SDK version in the lockfile emits deprecation warnings for `read_run` and `get_run_url`, with migration required before their announced removal on 15 February 2027. Current remote verification passes.
+
+The submission adds a trace-export redaction test. The latest full suite has 53 passing tests. The earlier complete live verification report retains its original 52-test count and timestamp.

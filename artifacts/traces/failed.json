@@ -1,0 +1,552 @@
+{
+  "source": "LangSmith API readback",
+  "exported_at": "2026-12-28T16:37:51.857927+00:00",
+  "kind": "failed",
+  "model_mode": "gemini",
+  "root_status": "failed",
+  "redactions": [
+    "account and run identifiers",
+    "private URLs",
+    "credential fields",
+    "internal configuration"
+  ],
+  "spans": [
+    {
+      "span": "span-01",
+      "parent": null,
+      "name": "shramii_submission_demo",
+      "type": "chain",
+      "started_at": "2026-12-28T16:02:34.535817+00:00",
+      "ended_at": "2026-12-28T16:02:34.544914+00:00",
+      "status": "failed",
+      "error": "RuntimeError('Intentional extraction failure: workflow safely handed off to a human')",
+      "inputs": {
+        "fail": true
+      },
+      "outputs": {
+        "output": null
+      },
+      "total_tokens": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "span": "span-02",
+      "parent": "span-01",
+      "name": "LangGraph",
+      "type": "chain",
+      "started_at": "2026-12-28T16:02:34.536354+00:00",
+      "ended_at": "2026-12-28T16:02:34.544426+00:00",
+      "status": "completed",
+      "error": null,
+      "inputs": {
+        "call": {
+          "inject_failure": true,
+          "key": "1",
+          "reply": "Fridge not cooling; near Metro; 09:00-11:00",
+          "request_id": "sample-request",
+          "visit_id": "v01"
+        }
+      },
+      "outputs": {
+        "call": {
+          "inject_failure": true,
+          "key": "1",
+          "reply": "Fridge not cooling; near Metro; 09:00-11:00",
+          "request_id": "sample-request",
+          "visit_id": "v01"
+        },
+        "decision": {
+          "backfilled_visit": null,
+          "human_handoff": true,
+          "reason": "Detail extraction failed; preserve the original hold for human review",
+          "status": "human_review"
+        },
+        "details": {
+          "address_landmark": "Metro",
+          "ambiguous": false,
+          "appliance_problem": "Fridge not cooling",
+          "intent": "confirm",
+          "language": "en",
+          "preferred_slot": "09:00-11:00",
+          "question": null,
+          "urgent": false
+        },
+        "error": "TimeoutError",
+        "route": "details",
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "key": "1",
+            "outcome": "details_requested",
+            "role": "customer",
+            "text": "Fridge not cooling; near Metro; 09:00-11:00"
+          },
+          {
+            "role": "agent",
+            "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+          },
+          {
+            "role": "agent",
+            "text": "Detail extraction failed; preserve the original hold for human review"
+          }
+        ]
+      },
+      "total_tokens": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "span": "span-03",
+      "parent": "span-02",
+      "name": "calling_agent",
+      "type": "chain",
+      "started_at": "2026-12-28T16:02:34.537874+00:00",
+      "ended_at": "2026-12-28T16:02:34.538597+00:00",
+      "status": "completed",
+      "error": null,
+      "inputs": {
+        "call": {
+          "inject_failure": true,
+          "key": "1",
+          "reply": "Fridge not cooling; near Metro; 09:00-11:00",
+          "request_id": "sample-request",
+          "visit_id": "v01"
+        }
+      },
+      "outputs": {
+        "details": {
+          "address_landmark": "Metro",
+          "ambiguous": false,
+          "appliance_problem": "Fridge not cooling",
+          "intent": "confirm",
+          "language": "en",
+          "preferred_slot": "09:00-11:00",
+          "question": null,
+          "urgent": false
+        },
+        "route": "details",
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "key": "1",
+            "outcome": "details_requested",
+            "role": "customer",
+            "text": "Fridge not cooling; near Metro; 09:00-11:00"
+          },
+          {
+            "role": "agent",
+            "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+          }
+        ]
+      },
+      "total_tokens": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "span": "span-04",
+      "parent": "span-03",
+      "name": "RunnableCallable",
+      "type": "chain",
+      "started_at": "2026-12-28T16:02:34.538396+00:00",
+      "ended_at": "2026-12-28T16:02:34.538512+00:00",
+      "status": "completed",
+      "error": null,
+      "inputs": {
+        "call": {
+          "inject_failure": true,
+          "key": "1",
+          "reply": "Fridge not cooling; near Metro; 09:00-11:00",
+          "request_id": "sample-request",
+          "visit_id": "v01"
+        },
+        "details": {
+          "address_landmark": "Metro",
+          "ambiguous": false,
+          "appliance_problem": "Fridge not cooling",
+          "intent": "confirm",
+          "language": "en",
+          "preferred_slot": "09:00-11:00",
+          "question": null,
+          "urgent": false
+        },
+        "route": "details",
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "key": "1",
+            "outcome": "details_requested",
+            "role": "customer",
+            "text": "Fridge not cooling; near Metro; 09:00-11:00"
+          },
+          {
+            "role": "agent",
+            "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+          }
+        ]
+      },
+      "outputs": {
+        "output": "details"
+      },
+      "total_tokens": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "span": "span-05",
+      "parent": "span-02",
+      "name": "detail_agent",
+      "type": "chain",
+      "started_at": "2026-12-28T16:02:34.538838+00:00",
+      "ended_at": "2026-12-28T16:02:34.540475+00:00",
+      "status": "completed",
+      "error": null,
+      "inputs": {
+        "call": {
+          "inject_failure": true,
+          "key": "1",
+          "reply": "Fridge not cooling; near Metro; 09:00-11:00",
+          "request_id": "sample-request",
+          "visit_id": "v01"
+        },
+        "details": {
+          "address_landmark": "Metro",
+          "ambiguous": false,
+          "appliance_problem": "Fridge not cooling",
+          "intent": "confirm",
+          "language": "en",
+          "preferred_slot": "09:00-11:00",
+          "question": null,
+          "urgent": false
+        },
+        "route": "details",
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "key": "1",
+            "outcome": "details_requested",
+            "role": "customer",
+            "text": "Fridge not cooling; near Metro; 09:00-11:00"
+          },
+          {
+            "role": "agent",
+            "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+          }
+        ]
+      },
+      "outputs": {
+        "details": {
+          "address_landmark": "Metro",
+          "ambiguous": false,
+          "appliance_problem": "Fridge not cooling",
+          "intent": "confirm",
+          "language": "en",
+          "preferred_slot": "09:00-11:00",
+          "question": null,
+          "urgent": false
+        },
+        "error": "TimeoutError"
+      },
+      "total_tokens": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "span": "span-06",
+      "parent": "span-05",
+      "name": "extract_repair_details",
+      "type": "chain",
+      "started_at": "2026-12-28T16:02:34.539090+00:00",
+      "ended_at": "2026-12-28T16:02:34.540349+00:00",
+      "status": "failed",
+      "error": "TimeoutError('Injected model timeout for the failure demonstration')",
+      "inputs": {
+        "inject_failure": true,
+        "key": "1",
+        "text": "Fridge not cooling; near Metro; 09:00-11:00"
+      },
+      "outputs": {
+        "output": null
+      },
+      "total_tokens": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "span": "span-07",
+      "parent": "span-02",
+      "name": "decision_agent",
+      "type": "chain",
+      "started_at": "2026-12-28T16:02:34.540748+00:00",
+      "ended_at": "2026-12-28T16:02:34.541136+00:00",
+      "status": "completed",
+      "error": null,
+      "inputs": {
+        "call": {
+          "inject_failure": true,
+          "key": "1",
+          "reply": "Fridge not cooling; near Metro; 09:00-11:00",
+          "request_id": "sample-request",
+          "visit_id": "v01"
+        },
+        "details": {
+          "address_landmark": "Metro",
+          "ambiguous": false,
+          "appliance_problem": "Fridge not cooling",
+          "intent": "confirm",
+          "language": "en",
+          "preferred_slot": "09:00-11:00",
+          "question": null,
+          "urgent": false
+        },
+        "error": "TimeoutError",
+        "route": "details",
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "key": "1",
+            "outcome": "details_requested",
+            "role": "customer",
+            "text": "Fridge not cooling; near Metro; 09:00-11:00"
+          },
+          {
+            "role": "agent",
+            "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+          }
+        ]
+      },
+      "outputs": {
+        "decision": {
+          "backfilled_visit": null,
+          "human_handoff": true,
+          "reason": "Detail extraction failed; preserve the original hold for human review",
+          "status": "human_review"
+        },
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "key": "1",
+            "outcome": "details_requested",
+            "role": "customer",
+            "text": "Fridge not cooling; near Metro; 09:00-11:00"
+          },
+          {
+            "role": "agent",
+            "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+          },
+          {
+            "role": "agent",
+            "text": "Detail extraction failed; preserve the original hold for human review"
+          }
+        ]
+      },
+      "total_tokens": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "span": "span-08",
+      "parent": "span-02",
+      "name": "save_audit",
+      "type": "chain",
+      "started_at": "2026-12-28T16:02:34.541366+00:00",
+      "ended_at": "2026-12-28T16:02:34.542255+00:00",
+      "status": "completed",
+      "error": null,
+      "inputs": {
+        "call": {
+          "inject_failure": true,
+          "key": "1",
+          "reply": "Fridge not cooling; near Metro; 09:00-11:00",
+          "request_id": "sample-request",
+          "visit_id": "v01"
+        },
+        "decision": {
+          "backfilled_visit": null,
+          "human_handoff": true,
+          "reason": "Detail extraction failed; preserve the original hold for human review",
+          "status": "human_review"
+        },
+        "details": {
+          "address_landmark": "Metro",
+          "ambiguous": false,
+          "appliance_problem": "Fridge not cooling",
+          "intent": "confirm",
+          "language": "en",
+          "preferred_slot": "09:00-11:00",
+          "question": null,
+          "urgent": false
+        },
+        "error": "TimeoutError",
+        "route": "details",
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "key": "1",
+            "outcome": "details_requested",
+            "role": "customer",
+            "text": "Fridge not cooling; near Metro; 09:00-11:00"
+          },
+          {
+            "role": "agent",
+            "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+          },
+          {
+            "role": "agent",
+            "text": "Detail extraction failed; preserve the original hold for human review"
+          }
+        ]
+      },
+      "outputs": null,
+      "total_tokens": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "span": "span-09",
+      "parent": "span-08",
+      "name": "RunnableCallable",
+      "type": "chain",
+      "started_at": "2026-12-28T16:02:34.542103+00:00",
+      "ended_at": "2026-12-28T16:02:34.542201+00:00",
+      "status": "completed",
+      "error": null,
+      "inputs": {
+        "call": {
+          "inject_failure": true,
+          "key": "1",
+          "reply": "Fridge not cooling; near Metro; 09:00-11:00",
+          "request_id": "sample-request",
+          "visit_id": "v01"
+        },
+        "decision": {
+          "backfilled_visit": null,
+          "human_handoff": true,
+          "reason": "Detail extraction failed; preserve the original hold for human review",
+          "status": "human_review"
+        },
+        "details": {
+          "address_landmark": "Metro",
+          "ambiguous": false,
+          "appliance_problem": "Fridge not cooling",
+          "intent": "confirm",
+          "language": "en",
+          "preferred_slot": "09:00-11:00",
+          "question": null,
+          "urgent": false
+        },
+        "error": "TimeoutError",
+        "route": "details",
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "key": "1",
+            "outcome": "details_requested",
+            "role": "customer",
+            "text": "Fridge not cooling; near Metro; 09:00-11:00"
+          },
+          {
+            "role": "agent",
+            "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+          },
+          {
+            "role": "agent",
+            "text": "Detail extraction failed; preserve the original hold for human review"
+          }
+        ]
+      },
+      "outputs": {
+        "output": "human"
+      },
+      "total_tokens": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "span": "span-10",
+      "parent": "span-02",
+      "name": "human_handoff",
+      "type": "chain",
+      "started_at": "2026-12-28T16:02:34.542534+00:00",
+      "ended_at": "2026-12-28T16:02:34.543945+00:00",
+      "status": "failed",
+      "error": "GraphInterrupt((Interrupt(value={'request_id': '4978f364de984cedbb2ce36a43472c20', 'reason': 'Detail extraction failed; preserve the original hold for human review', 'urgent': False, 'allowed_actions': ['confirm', 'cancel', 'defer'], 'required': 'operator, note; confirm also requires details_verified, hazard_cleared if urgent, and slot'}, id='3a7bce593c2109db86d9233992225e32', response_schema=None),))Traceback (most recent call last):",
+      "inputs": {
+        "call": {
+          "inject_failure": true,
+          "key": "1",
+          "reply": "Fridge not cooling; near Metro; 09:00-11:00",
+          "request_id": "sample-request",
+          "visit_id": "v01"
+        },
+        "decision": {
+          "backfilled_visit": null,
+          "human_handoff": true,
+          "reason": "Detail extraction failed; preserve the original hold for human review",
+          "status": "human_review"
+        },
+        "details": {
+          "address_landmark": "Metro",
+          "ambiguous": false,
+          "appliance_problem": "Fridge not cooling",
+          "intent": "confirm",
+          "language": "en",
+          "preferred_slot": "09:00-11:00",
+          "question": null,
+          "urgent": false
+        },
+        "error": "TimeoutError",
+        "route": "details",
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "key": "1",
+            "outcome": "details_requested",
+            "role": "customer",
+            "text": "Fridge not cooling; near Metro; 09:00-11:00"
+          },
+          {
+            "role": "agent",
+            "text": "Thank you for confirming. Please describe the appliance problem, address landmark and preferred time slot. You can reply in Hindi or English."
+          },
+          {
+            "role": "agent",
+            "text": "Detail extraction failed; preserve the original hold for human review"
+          }
+        ]
+      },
+      "outputs": null,
+      "total_tokens": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    }
+  ]
+}

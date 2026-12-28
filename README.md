@@ -55,7 +55,7 @@ Open `demo/index.html` to inspect the conversations, extracted JSON, decisions a
 python -m pytest -q
 ```
 
-Without database services, 48 tests pass and four integration tests are skipped. To run the full suite
+Without database services, 49 tests pass and four integration tests are skipped. To run the full suite
 
 ```bash
 docker compose -p shramii-assignment up -d --wait
@@ -66,7 +66,7 @@ TEST_MONGO_URI=mongodb://localhost:57017 \
 python -m pytest -q
 ```
 
-The full suite has **52 passing tests**, including all eight required scenarios, concurrent booking requests, duplicate responses, checkpoint recovery, stale human decisions and database integrity. GitHub Actions runs these tests with PostgreSQL and MongoDB.
+The full suite has **53 passing tests**, including all eight required scenarios, concurrent booking requests, duplicate responses, checkpoint recovery, stale human decisions and database integrity. GitHub Actions runs these tests with PostgreSQL and MongoDB.
 
 To verify the live model and traces
 
@@ -121,7 +121,7 @@ Each run creates a separate dataset for tomorrow and preserves previous runs. Th
 | Requirement coverage | [docs/CHECKLIST.md](docs/CHECKLIST.md) |
 | Eight test-case results | [artifacts/test-cases.md](artifacts/test-cases.md) |
 | Validation results | [docs/VALIDATION.md](docs/VALIDATION.md) |
-| LangSmith trace verification | [docs/TRACES.md](docs/TRACES.md) |
+| LangSmith traces | [Successful export](artifacts/traces/successful.json), [failed export](artifacts/traces/failed.json), [details](docs/TRACES.md) |
 | PostgreSQL schema and schedule query | [sql/schema.sql](sql/schema.sql), [sql/tomorrow_schedule.sql](sql/tomorrow_schedule.sql) |
 | MongoDB document example | [artifacts/saved-document.json](artifacts/saved-document.json) |
 | Ten training examples | [data/training.jsonl](data/training.jsonl) |
