@@ -114,7 +114,7 @@ Each run creates a separate dataset for tomorrow and preserves previous runs. Th
 
 | Deliverable | Location |
 |---|---|
-| Three-minute demo | [demo/demo.mp4](demo/demo.mp4) |
+| Three-minute demo | [Shramii Demo.mp4](demo/Shramii%20Demo.mp4) |
 | Agent flow | [docs/flow.svg](docs/flow.svg) |
 | Integration design | [docs/integration-design.pdf](docs/integration-design.pdf) |
 | Architecture | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |

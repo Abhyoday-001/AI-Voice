@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T16:02:20.268146+00:00",
+  "checked_at": "2026-12-29T06:10:56.802848+00:00",
   "model": "gemini-3.5-flash-lite",
   "model_mode": "gemini",
   "results": [
@@ -47,6 +47,6 @@
     }
   ],
   "passed": true,
-  "langsmith_upload_requested": true,
+  "langsmith_upload_requested": false,
   "note": "Run trace-demo next to verify successful and failed remote trace readback and obtain URLs."
 }

@@ -1,4 +1,4 @@
-SET search_path TO demo_20261228_160240_90969e;
+SET search_path TO demo_20261229_060656_13db4a;
 -- Run in psql. Only dispatch-ready visits are sent to technicians.
 SELECT t.name AS technician, s.service_date, s.slot, v.id AS visit,
        c.name AS customer, v.status, v.reason

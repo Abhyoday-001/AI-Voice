@@ -1,0 +1,95 @@
+1
+00:00:00,000 --> 00:00:05,000
+Voice AI Agent · 10 booked visits, 3 technicians, 4 waiting customers · Permitted text simulation
+
+2
+00:00:05,000 --> 00:00:17,000
+Confirm a visit: menu choice 1 collects the appliance problem, landmark and preferred time window.
+
+3
+00:00:17,000 --> 00:00:33,000
+Live Gemini check: English and Hindi replies become validated structured JSON. No credentials appear on screen.
+
+4
+00:00:33,000 --> 00:00:43,000
+Required cases 1 and 2: wrong key and no answer are saved, then held for a bounded manual retry.
+
+5
+00:00:43,000 --> 00:00:48,000
+Case 3: choosing confirm and then saying “not home” cancels the visit and frees capacity.
+
+6
+00:00:48,000 --> 00:00:53,000
+Case 4: “after lunch maybe” remains ambiguous. The agent records the reason and requests human review.
+
+7
+00:00:53,000 --> 00:00:58,000
+Case 5: a full requested slot retains the original hold and asks a human for alternatives.
+
+8
+00:00:58,000 --> 00:01:04,000
+Case 6: a burning smell triggers urgent human attention and prevents automatic dispatch.
+
+9
+00:01:04,000 --> 00:01:10,000
+Case 7: an unknown repair cost is not invented. The FAQ hands the question to a human.
+
+10
+00:01:10,000 --> 00:01:16,000
+Case 8: “do not call” suppresses contact, releases the visit and permits waiting-list backfill.
+
+11
+00:01:16,000 --> 00:01:25,000
+The shared batch keeps unclear bookings on hold. Only dispatch-ready assignments go to technicians.
+
+12
+00:01:25,000 --> 00:01:31,000
+Four visits are ready, including two compatible waiting customers placed into released slots.
+
+13
+00:01:31,000 --> 00:01:43,000
+Human review is a real LangGraph interrupt. A verified operator resolution resumes the workflow.
+
+14
+00:01:43,000 --> 00:01:51,000
+FAQ retrieval cites the authored price source. Diagnosis-dependent repair quotes safely fall back to a human.
+
+15
+00:01:51,000 --> 00:01:58,000
+PostgreSQL stores relational bookings. Run the real schedule query and verify zero duplicate slots or pending audits.
+
+16
+00:01:58,000 --> 00:02:05,000
+Foreign keys, transactions and UNIQUE (technician_id, service_date, slot) protect schedule consistency.
+
+17
+00:02:05,000 --> 00:02:17,000
+MongoDB stores the conversation, extracted JSON and decision. This live query finds four human-review documents.
+
+18
+00:02:17,000 --> 00:02:23,000
+LangSmith successful trace: exported API spans show Calling, Details, Decision, model use and the saved result.
+
+19
+00:02:23,000 --> 00:02:30,000
+Failed trace: an intentionally injected timeout is recorded as an error while the agent routes safely to human review.
+
+20
+00:02:30,000 --> 00:02:35,000
+LangGraph provides state, conditional routes and durable human handoff across the three agents.
+
+21
+00:02:35,000 --> 00:02:40,000
+The one-page integration design covers APIs, webhooks, tables, idempotency and failure handling.
+
+22
+00:02:40,000 --> 00:02:48,000
+Ten JSONL training examples are included for future work. This assignment does not train a model.
+
+23
+00:02:48,000 --> 00:02:54,000
+Final automated check: the full test suite runs with real PostgreSQL and MongoDB integration enabled.
+
+24
+00:02:54,000 --> 00:03:00,000
+53 passing tests · 8 required scenarios · Text simulation verified · Platform integration remains a design deliverable

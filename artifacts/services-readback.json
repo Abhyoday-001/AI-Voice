@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-12-28T16:02:19.160294+00:00",
+  "checked_at": "2026-12-29T06:06:57.484714+00:00",
   "model_mode": "offline",
   "postgres_version": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
   "mongo_version": "7.0.50",
-  "postgres_schema": "demo_20261228_160218_074bef",
-  "mongo_database": "demo_20261228_160218_074bef",
-  "date": "2026-12-29",
+  "postgres_schema": "demo_20261229_060656_13db4a",
+  "mongo_database": "demo_20261229_060656_13db4a",
+  "date": "2026-12-30",
   "sql_query": "-- Run in psql. Only dispatch-ready visits are sent to technicians.\nSELECT t.name AS technician, s.service_date, s.slot, v.id AS visit,\n       c.name AS customer, v.status, v.reason\nFROM schedule s\nJOIN technicians t ON t.id = s.technician_id\nJOIN visits v ON v.id = s.visit_id\nJOIN customers c ON c.id = v.customer_id\nWHERE s.service_date = ((CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Kolkata')::date + 1)::text\n  AND s.dispatch_ready = 1\nORDER BY t.id, s.slot;\n",
   "dispatch_query_result": [
     {
       "technician": "Technician 2",
-      "service_date": "2026-12-29",
+      "service_date": "2026-12-30",
       "slot": "11:00-13:00",
       "visit": "v05",
       "customer": "Mock Customer 05",
@@ -19,7 +19,7 @@
     },
     {
       "technician": "Technician 2",
-      "service_date": "2026-12-29",
+      "service_date": "2026-12-30",
       "slot": "14:00-16:00",
       "visit": "wait-w2",
       "customer": "Mock Customer 12",
@@ -28,7 +28,7 @@
     },
     {
       "technician": "Technician 3",
-      "service_date": "2026-12-29",
+      "service_date": "2026-12-30",
       "slot": "09:00-11:00",
       "visit": "wait-w1",
       "customer": "Mock Customer 11",
@@ -37,7 +37,7 @@
     },
     {
       "technician": "Technician 3",
-      "service_date": "2026-12-29",
+      "service_date": "2026-12-30",
       "slot": "14:00-16:00",
       "visit": "v09",
       "customer": "Mock Customer 09",
@@ -50,7 +50,7 @@
   },
   "mongo_handoff_documents": [
     {
-      "request_id": "demo_20261228_160218_074bef-case-4",
+      "request_id": "demo_20261229_060656_13db4a-case-4",
       "visit_id": "v04",
       "transcript": [
         {
@@ -94,7 +94,7 @@
       "model_mode": "offline"
     },
     {
-      "request_id": "demo_20261228_160218_074bef-case-5",
+      "request_id": "demo_20261229_060656_13db4a-case-5",
       "visit_id": "v10",
       "transcript": [
         {
@@ -138,7 +138,7 @@
       "model_mode": "offline"
     },
     {
-      "request_id": "demo_20261228_160218_074bef-case-6",
+      "request_id": "demo_20261229_060656_13db4a-case-6",
       "visit_id": "v06",
       "transcript": [
         {
@@ -186,7 +186,7 @@
       "model_mode": "offline"
     },
     {
-      "request_id": "demo_20261228_160218_074bef-case-7",
+      "request_id": "demo_20261229_060656_13db4a-case-7",
       "visit_id": "v07",
       "transcript": [
         {
@@ -262,7 +262,7 @@
           "visit_id": "v01",
           "key": "7",
           "reply": "",
-          "request_id": "demo_20261228_160218_074bef-case-1",
+          "request_id": "demo_20261229_060656_13db4a-case-1",
           "inject_failure": false
         },
         "transcript": [
@@ -314,7 +314,7 @@
           "visit_id": "v02",
           "key": null,
           "reply": "",
-          "request_id": "demo_20261228_160218_074bef-case-2",
+          "request_id": "demo_20261229_060656_13db4a-case-2",
           "inject_failure": false
         },
         "transcript": [
@@ -366,7 +366,7 @@
           "visit_id": "v03",
           "key": "1",
           "reply": "Actually, I will not be home",
-          "request_id": "demo_20261228_160218_074bef-case-3",
+          "request_id": "demo_20261229_060656_13db4a-case-3",
           "inject_failure": false
         },
         "transcript": [
@@ -418,7 +418,7 @@
           "visit_id": "v04",
           "key": "3",
           "reply": "Come sometime after lunch, maybe",
-          "request_id": "demo_20261228_160218_074bef-case-4",
+          "request_id": "demo_20261229_060656_13db4a-case-4",
           "inject_failure": false
         },
         "transcript": [
@@ -470,7 +470,7 @@
           "visit_id": "v10",
           "key": "3",
           "reply": "Washing machine is leaking; landmark: Central Park; 09:00-11:00",
-          "request_id": "demo_20261228_160218_074bef-case-5",
+          "request_id": "demo_20261229_060656_13db4a-case-5",
           "inject_failure": false
         },
         "transcript": [
@@ -522,7 +522,7 @@
           "visit_id": "v06",
           "key": "1",
           "reply": "There is a burning smell from the washing machine; near City School; 11:00-13:00",
-          "request_id": "demo_20261228_160218_074bef-case-6",
+          "request_id": "demo_20261229_060656_13db4a-case-6",
           "inject_failure": false
         },
         "transcript": [
@@ -578,7 +578,7 @@
           "visit_id": "v07",
           "key": "1",
           "reply": "How much will the repair cost?",
-          "request_id": "demo_20261228_160218_074bef-case-7",
+          "request_id": "demo_20261229_060656_13db4a-case-7",
           "inject_failure": false
         },
         "transcript": [
@@ -640,7 +640,7 @@
           "visit_id": "v08",
           "key": "1",
           "reply": "Do not call me again",
-          "request_id": "demo_20261228_160218_074bef-case-8",
+          "request_id": "demo_20261229_060656_13db4a-case-8",
           "inject_failure": false
         },
         "transcript": [
@@ -690,7 +690,7 @@
           "visit_id": "v05",
           "key": "1",
           "reply": "Fridge not cooling; near Metro; 11:00-13:00",
-          "request_id": "demo_20261228_160218_074bef-v05",
+          "request_id": "demo_20261229_060656_13db4a-v05",
           "inject_failure": false
         },
         "transcript": [
@@ -740,7 +740,7 @@
           "visit_id": "v09",
           "key": "1",
           "reply": "Fridge not cooling; near Metro; 14:00-16:00",
-          "request_id": "demo_20261228_160218_074bef-v09",
+          "request_id": "demo_20261229_060656_13db4a-v09",
           "inject_failure": false
         },
         "transcript": [
@@ -787,7 +787,7 @@
     {
       "visit_id": "v01",
       "technician_id": "t1",
-      "service_date": "2026-12-29",
+      "service_date": "2026-12-30",
       "slot": "09:00-11:00",
       "dispatch_ready": 0,
       "technician": "Technician 1",
@@ -798,7 +798,7 @@
     {
       "visit_id": "v04",
       "technician_id": "t1",
-      "service_date": "2026-12-29",
+      "service_date": "2026-12-30",
       "slot": "11:00-13:00",
       "dispatch_ready": 0,
       "technician": "Technician 1",
@@ -809,7 +809,7 @@
     {
       "visit_id": "v07",
       "technician_id": "t1",
-      "service_date": "2026-12-29",
+      "service_date": "2026-12-30",
       "slot": "14:00-16:00",
       "dispatch_ready": 0,
       "technician": "Technician 1",
@@ -820,7 +820,7 @@
     {
       "visit_id": "v10",
       "technician_id": "t1",
-      "service_date": "2026-12-29",
+      "service_date": "2026-12-30",
       "slot": "16:00-18:00",
       "dispatch_ready": 0,
       "technician": "Technician 1",
@@ -831,7 +831,7 @@
     {
       "visit_id": "v02",
       "technician_id": "t2",
-      "service_date": "2026-12-29",
+      "service_date": "2026-12-30",
       "slot": "09:00-11:00",
       "dispatch_ready": 0,
       "technician": "Technician 2",
@@ -842,7 +842,7 @@
     {
       "visit_id": "v05",
       "technician_id": "t2",
-      "service_date": "2026-12-29",
+      "service_date": "2026-12-30",
       "slot": "11:00-13:00",
       "dispatch_ready": 1,
       "technician": "Technician 2",
@@ -853,7 +853,7 @@
     {
       "visit_id": "wait-w2",
       "technician_id": "t2",
-      "service_date": "2026-12-29",
+      "service_date": "2026-12-30",
       "slot": "14:00-16:00",
       "dispatch_ready": 1,
       "technician": "Technician 2",
@@ -864,7 +864,7 @@
     {
       "visit_id": "wait-w1",
       "technician_id": "t3",
-      "service_date": "2026-12-29",
+      "service_date": "2026-12-30",
       "slot": "09:00-11:00",
       "dispatch_ready": 1,
       "technician": "Technician 3",
@@ -875,7 +875,7 @@
     {
       "visit_id": "v06",
       "technician_id": "t3",
-      "service_date": "2026-12-29",
+      "service_date": "2026-12-30",
       "slot": "11:00-13:00",
       "dispatch_ready": 0,
       "technician": "Technician 3",
@@ -886,7 +886,7 @@
     {
       "visit_id": "v09",
       "technician_id": "t3",
-      "service_date": "2026-12-29",
+      "service_date": "2026-12-30",
       "slot": "14:00-16:00",
       "dispatch_ready": 1,
       "technician": "Technician 3",
